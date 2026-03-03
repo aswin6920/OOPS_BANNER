@@ -2,7 +2,24 @@ public class OOPSBannerApp {
 
     public static void main(String[] args) {
 
-        CharacterPattern oPattern = new CharacterPattern('O', new String[]{
+        String[] o = buildO();
+        String[] p = buildP();
+        String[] s = buildS();
+
+        String[] banner = new String[o.length];
+
+        for (int i = 0; i < o.length; i++) {
+            banner[i] = String.join("  ", o[i], o[i], p[i], s[i]);
+        }
+
+        for (String line : banner) {
+            System.out.println(line);
+        }
+    }
+
+    // Builds letter O
+    public static String[] buildO() {
+        return new String[]{
                 " ***** ",
                 "*     *",
                 "*     *",
@@ -10,9 +27,12 @@ public class OOPSBannerApp {
                 "*     *",
                 "*     *",
                 " ***** "
-        });
+        };
+    }
 
-        CharacterPattern pPattern = new CharacterPattern('P', new String[]{
+    // Builds letter P
+    public static String[] buildP() {
+        return new String[]{
                 "****** ",
                 "*     *",
                 "*     *",
@@ -20,9 +40,12 @@ public class OOPSBannerApp {
                 "*      ",
                 "*      ",
                 "*      "
-        });
+        };
+    }
 
-        CharacterPattern sPattern = new CharacterPattern('S', new String[]{
+    // Builds letter S
+    public static String[] buildS() {
+        return new String[]{
                 " ***** ",
                 "*     *",
                 "*      ",
@@ -30,22 +53,6 @@ public class OOPSBannerApp {
                 "      *",
                 "*     *",
                 " ***** "
-        });
-
-        CharacterPattern[] word = {
-                oPattern,
-                oPattern,
-                pPattern,
-                sPattern
         };
-
-        int height = oPattern.getPattern().length;
-
-        for (int i = 0; i < height; i++) {
-            for (CharacterPattern cp : word) {
-                System.out.print(cp.getPattern()[i] + "  ");
-            }
-            System.out.println();
-        }
     }
 }
